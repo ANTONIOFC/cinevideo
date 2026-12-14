@@ -1,0 +1,60 @@
+.row,
+.grid {
+  position: relative;
+  display: block;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+}
+.row {
+  flex: 0 0 168px;
+}
+.img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 6px;
+  padding: 14px;
+}
+.fallbackTitle {
+  font-size: 30px;
+  line-height: 0.92;
+  font-weight: 900;
+  font-stretch: 62%;
+}
+.meta {
+  font-size: 12px;
+  color: rgba(242, 242, 240, 0.8);
+}
+
+.caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 28px 10px 10px;
+  background: linear-gradient(0deg, rgba(16, 18, 24, 0.92), rgba(16, 18, 24, 0));
+}
+.captionTitle {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}

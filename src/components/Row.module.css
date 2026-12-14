@@ -1,0 +1,38 @@
+.section {
+  padding: 28px 0 8px;
+}
+.head {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding: 0 4% 14px;
+}
+.title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+}
+.strip {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 0 4%;
+  scrollbar-width: none;
+}
+.strip::-webkit-scrollbar {
+  display: none;
+}
+.skeleton {
+  flex: 0 0 168px;
+  aspect-ratio: 2 / 3;
+  border-radius: 6px;
+  background: var(--surface);
+}
+@media (max-width: 700px) {
+  .title {
+    font-size: 18px;
+  }
+  .strip {
+    gap: 8px;
+  }
+}
