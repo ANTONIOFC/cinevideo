@@ -14,3 +14,13 @@ export function joinProviders(names: string[]): string {
   if (withArticle.length <= 1) return withArticle.join('')
   return `${withArticle.slice(0, -1).join(', ')} e ${withArticle[withArticle.length - 1]}`
 }
+
+/** 'Fernanda Torres' → 'FT' */
+export function initials(name: string): string {
+  return name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((w) => w[0].toUpperCase())
+    .join('')
+}

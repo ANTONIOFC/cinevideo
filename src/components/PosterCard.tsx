@@ -3,9 +3,8 @@ import type { TitleSummary } from '../../shared/types'
 import { formatRating } from '../lib/format'
 import { imageUrl } from '../lib/images'
 import { titlePath } from '../lib/paths'
+import { posterColor } from '../lib/posterColor'
 import styles from './PosterCard.module.css'
-
-const PALETTE = ['#2B3A55', '#5A2E33', '#2E4A3F', '#4A3B5C', '#6B4E2A', '#1F4E5F', '#3F3A33', '#55304A']
 
 interface Props {
   title: TitleSummary
@@ -22,7 +21,7 @@ export default function PosterCard({ title, size = 'row' }: Props) {
       to={titlePath(title)}
       className={size === 'grid' ? styles.grid : styles.row}
       aria-label={title.title}
-      style={poster ? undefined : { background: PALETTE[title.id % PALETTE.length] }}
+      style={poster ? undefined : { background: posterColor(title.id) }}
     >
       {poster ? (
         <>

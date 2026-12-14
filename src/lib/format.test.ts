@@ -1,4 +1,4 @@
-import { formatRating, formatRuntime, joinProviders } from './format'
+import { formatRating, formatRuntime, initials, joinProviders } from './format'
 
 describe('formatRating', () => {
   it('usa vírgula decimal', () => expect(formatRating(8.1)).toBe('8,1'))
@@ -21,5 +21,14 @@ describe('joinProviders', () => {
     expect(joinProviders(['Max', 'Globoplay'])).toBe('no Max e no Globoplay')
     expect(joinProviders(['A', 'B', 'C'])).toBe('no A, no B e no C')
     expect(joinProviders([])).toBe('')
+  })
+})
+
+describe('initials', () => {
+  it('duas primeiras iniciais em maiúsculas', () => {
+    expect(initials('Fernanda Torres')).toBe('FT')
+    expect(initials('Selton Mello Jr')).toBe('SM')
+    expect(initials('Madonna')).toBe('M')
+    expect(initials('')).toBe('')
   })
 })

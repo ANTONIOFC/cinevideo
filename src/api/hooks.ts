@@ -50,7 +50,7 @@ export const useSearch = (q: string) =>
   })
 
 export const useTitle = (kind: MediaKind, id: number) =>
-  useQuery({ queryKey: ['title', kind, id], queryFn: () => getTitle(kind, id), staleTime: STALE, retry })
+  useQuery({ queryKey: ['title', kind, id], queryFn: () => getTitle(kind, id), enabled: id > 0, staleTime: STALE, retry })
 
 export const useActor = (id: number) =>
-  useQuery({ queryKey: ['actor', id], queryFn: () => getActor(id), staleTime: STALE, retry })
+  useQuery({ queryKey: ['actor', id], queryFn: () => getActor(id), enabled: id > 0, staleTime: STALE, retry })

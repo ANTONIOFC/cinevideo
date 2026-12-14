@@ -1,0 +1,55 @@
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+}
+.gone {
+  margin: 0;
+  color: var(--accent);
+  font-weight: 600;
+}
+.group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.label {
+  width: 130px;
+  font-size: 14px;
+  color: var(--text-3);
+}
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px 0 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  font-size: 15px;
+}
+.logo {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+}
+.credit {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-3);
+}
