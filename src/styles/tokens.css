@@ -1,0 +1,11 @@
+:root {
+  --bg: #101218;
+  --surface: #1b1e27;
+  --border: #3a3f4d;
+  --text: #f2f2f0;
+  --text-2: #c4c8d2;
+  --text-3: #a3a8b5;
+  --accent: #f2b544;
+  --on-accent: #15161a;
+  --font: 'Archivo Variable', system-ui, sans-serif;
+}
