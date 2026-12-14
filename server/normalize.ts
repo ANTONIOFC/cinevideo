@@ -21,16 +21,27 @@ export function toProvider(raw: any): Provider {
   return { id: raw.provider_id, name: raw.provider_name ?? '', logoPath: raw.logo_path ?? null }
 }
 
+/** O TMDB lista "Netflix Standard with Ads" como serviço à parte: some se "Netflix" já está na lista. */
+function dropAdVariants(list: Provider[]): Provider[] {
+  return list.filter(
+    (p) =>
+      !(
+        /\bwith ads\b/i.test(p.name) &&
+        list.some((o) => o !== p && p.name.toLowerCase().startsWith(o.name.toLowerCase()))
+      ),
+  )
+}
+
 export function toWatchOptions(raw: any): WatchOptions {
   const free: Provider[] = []
   for (const p of [...(raw?.free ?? []), ...(raw?.ads ?? [])]) {
     if (!free.some((x) => x.id === p.provider_id)) free.push(toProvider(p))
   }
   return {
-    subscription: (raw?.flatrate ?? []).map(toProvider),
-    free,
-    rent: (raw?.rent ?? []).map(toProvider),
-    buy: (raw?.buy ?? []).map(toProvider),
+    subscription: dropAdVariants((raw?.flatrate ?? []).map(toProvider)),
+    free: dropAdVariants(free),
+    rent: dropAdVariants((raw?.rent ?? []).map(toProvider)),
+    buy: dropAdVariants((raw?.buy ?? []).map(toProvider)),
     tmdbLink: raw?.link ?? null,
   }
 }

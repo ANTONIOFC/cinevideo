@@ -46,4 +46,19 @@ describe('toWatchOptions', () => {
   it('devolve tudo vazio quando não há dados', () => {
     expect(toWatchOptions(undefined)).toEqual({ subscription: [], free: [], rent: [], buy: [], tmdbLink: null })
   })
+
+  it('esconde a variante "with Ads" quando o serviço base também está na lista', () => {
+    const w = toWatchOptions({
+      flatrate: [
+        { provider_id: 8, provider_name: 'Netflix', logo_path: null },
+        { provider_id: 1796, provider_name: 'Netflix Standard with Ads', logo_path: null },
+      ],
+    })
+    expect(w.subscription.map((p) => p.id)).toEqual([8])
+  })
+
+  it('mantém a variante "with Ads" quando é a única oferta daquele serviço', () => {
+    const w = toWatchOptions({ flatrate: [{ provider_id: 1796, provider_name: 'Netflix Standard with Ads', logo_path: null }] })
+    expect(w.subscription.map((p) => p.id)).toEqual([1796])
+  })
 })

@@ -26,3 +26,10 @@ test('marca o link ativo com aria-current', () => {
   renderWithProviders(<Header />, { route: '/filmes' })
   expect(screen.getByRole('link', { name: 'Filmes' })).toHaveAttribute('aria-current', 'page')
 })
+
+test('os links do topo recebem classes de verdade (nada de função virando texto)', () => {
+  renderWithProviders(<Header />, { route: '/filmes' })
+  for (const name of ['Início', 'Filmes', 'Séries']) {
+    expect(screen.getByRole('link', { name }).className).not.toMatch(/=>|function/)
+  }
+})

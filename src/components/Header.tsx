@@ -3,6 +3,7 @@ import { Link, NavLink, useNavigate } from 'react-router'
 import styles from './Header.module.css'
 
 const navClass = ({ isActive }: { isActive: boolean }) => (isActive ? styles.navActive : styles.nav)
+const homeClass = (state: { isActive: boolean }) => `${navClass(state)} ${styles.homeLink}`
 
 export default function Header() {
   const navigate = useNavigate()
@@ -20,7 +21,7 @@ export default function Header() {
         cine-video
       </Link>
       <nav className={styles.links}>
-        <NavLink to="/" end className={`${navClass} ${styles.homeLink}`}>
+        <NavLink to="/" end className={homeClass}>
           Início
         </NavLink>
         <NavLink to="/filmes" className={navClass}>
