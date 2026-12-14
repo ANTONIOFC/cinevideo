@@ -1,0 +1,93 @@
+.hero {
+  position: relative;
+  min-height: 560px;
+  background-color: var(--surface);
+  background-size: cover;
+  background-position: center top;
+  display: flex;
+  align-items: flex-end;
+}
+.shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, var(--bg) 0%, rgba(16, 18, 24, 0.85) 35%, rgba(16, 18, 24, 0) 70%),
+    linear-gradient(0deg, var(--bg) 0%, rgba(16, 18, 24, 0) 30%);
+}
+.content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 640px;
+  padding: 120px 4% 48px;
+}
+.kicker {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--accent);
+}
+.title {
+  margin: 0;
+  font-size: clamp(56px, 9vw, 112px);
+  line-height: 0.88;
+  font-weight: 900;
+  font-stretch: 62%;
+  letter-spacing: -1px;
+}
+.meta {
+  margin: 0;
+  font-size: 15px;
+  color: var(--text-2);
+  white-space: pre-wrap;
+}
+.overview {
+  margin: 0;
+  max-width: 520px;
+  font-size: 17px;
+  line-height: 1.5;
+  color: #dadde4;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding-top: 8px;
+}
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 26px;
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 700;
+  font-size: 16px;
+  text-decoration: none;
+}
+.where {
+  font-size: 14px;
+  color: var(--text-2);
+}
+@media (max-width: 700px) {
+  .hero {
+    min-height: 440px;
+  }
+  .shade {
+    background: linear-gradient(0deg, var(--bg) 0%, rgba(16, 18, 24, 0.7) 40%, rgba(16, 18, 24, 0) 75%);
+  }
+  .content {
+    padding: 80px 16px 16px;
+    gap: 10px;
+  }
+  .overview {
+    display: none;
+  }
+  .button {
+    width: 100%;
+    justify-content: center;
+  }
+}
