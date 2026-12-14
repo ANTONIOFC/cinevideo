@@ -69,7 +69,7 @@ export default function Search() {
         <p role="status" className={styles.hint}>
           Buscando…
         </p>
-      ) : people.length === 0 && titles.length === 0 ? (
+      ) : people.length === 0 && titles.length === 0 && !search.hasNextPage ? (
         <p className={styles.hint}>Nada encontrado nos streamings do Brasil para “{term}”.</p>
       ) : (
         <>
@@ -102,13 +102,18 @@ export default function Search() {
             <section className={styles.section}>
               <h2 className={styles.sectionTitle}>Títulos</h2>
               <Grid items={titles} />
-              {search.isFetchNextPageError && <ErrorState compact onRetry={() => search.fetchNextPage()} />}
-              <InfiniteSentinel
-                onVisible={() => search.fetchNextPage()}
-                disabled={!search.hasNextPage || search.isFetchingNextPage || search.isFetchNextPageError}
-              />
             </section>
           )}
+          {titles.length === 0 && search.hasNextPage && (
+            <p role="status" className={styles.hint}>
+              Buscando…
+            </p>
+          )}
+          {search.isFetchNextPageError && <ErrorState compact onRetry={() => search.fetchNextPage()} />}
+          <InfiniteSentinel
+            onVisible={() => search.fetchNextPage()}
+            disabled={!search.hasNextPage || search.isFetchingNextPage || search.isFetchNextPageError}
+          />
         </>
       )}
     </div>

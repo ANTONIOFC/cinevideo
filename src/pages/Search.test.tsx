@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react'
+import { act, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { Route, Routes } from 'react-router'
 import Search from './Search'
@@ -28,6 +28,7 @@ function renderSearch(route = '/buscar') {
 
 beforeEach(() => {
   vi.resetAllMocks()
+  ;(globalThis as any).__lastIO = undefined
   api.search.mockResolvedValue(result())
 })
 
@@ -71,5 +72,16 @@ describe('Search', () => {
     api.search.mockRejectedValue(new Error('rede'))
     renderSearch('/buscar?q=duna')
     expect(await screen.findByRole('button', { name: 'Tentar de novo' })).toBeInTheDocument()
+  })
+
+  it('primeira página sem títulos disponíveis, mas com mais páginas: não diz "Nada encontrado"', async () => {
+    api.search
+      .mockResolvedValueOnce(result({ page: 1, totalPages: 2 }))
+      .mockResolvedValueOnce(result({ page: 2, totalPages: 2, titles: [title(5, 'Filme Cinco')] }))
+    renderSearch('/buscar?q=cinco')
+    await waitFor(() => expect((globalThis as any).__lastIO).toBeDefined())
+    expect(screen.queryByText(/Nada encontrado/)).not.toBeInTheDocument()
+    await act(async () => (globalThis as any).__lastIO.trigger())
+    expect(await screen.findByText('Filme Cinco')).toBeInTheDocument()
   })
 })
