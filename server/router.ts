@@ -4,9 +4,12 @@ import { discover } from './routes/discover.js'
 import { genres } from './routes/genres.js'
 import { providers } from './routes/providers.js'
 import { trending } from './routes/trending.js'
+import { search } from './routes/search.js'
+import { title } from './routes/title.js'
+import { actor } from './routes/actor.js'
 
 // Só estas rotas existem: a API nunca vira um repassador aberto do token.
-const ROUTES: Record<string, RouteHandler> = { discover, genres, providers, trending }
+const ROUTES: Record<string, RouteHandler> = { discover, genres, providers, trending, search, title, actor }
 
 export function registerRoute(name: string, handler: RouteHandler) {
   ROUTES[name] = handler
