@@ -84,11 +84,24 @@ describe('Title', () => {
     expect(screen.getByText(/Disponibilidade fornecida por JustWatch/)).toBeInTheDocument()
   })
 
-  it('com assinatura mostra o serviço e o link para o TMDB', async () => {
+  it('com assinatura mostra o serviço e não tem link para o TMDB', async () => {
     renderTitle('/filme/1')
     expect(await screen.findByText('Na assinatura')).toBeInTheDocument()
     expect(screen.getByText('Max')).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'Ver no TMDB' })).toHaveAttribute('href', 'https://tmdb/l')
+    expect(screen.queryByRole('link', { name: 'Ver no TMDB' })).not.toBeInTheDocument()
+  })
+
+  it('serviço com url vira link; sem url continua só o nome', async () => {
+    api.getTitle.mockResolvedValue(detail({
+      watch: {
+        subscription: [{ id: 8, name: 'Netflix', logoPath: null, url: 'https://www.netflix.com/search?q=Ainda' }],
+        free: [], rent: [{ id: 2, name: 'Apple TV', logoPath: null }], buy: [], tmdbLink: null,
+      },
+    }))
+    renderTitle('/filme/1')
+    expect(await screen.findByRole('link', { name: 'Netflix' })).toHaveAttribute('href', 'https://www.netflix.com/search?q=Ainda')
+    expect(screen.getByText('Apple TV')).toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: 'Apple TV' })).not.toBeInTheDocument()
   })
 
   it('trailer: sem chave não há seção; com chave o player só entra ao clicar', async () => {
