@@ -10,10 +10,21 @@ function Group({ label, providers }: { label: string; providers: Provider[] }) {
       <ul className={styles.list}>
         {providers.map((p) => {
           const logo = imageUrl(p.logoPath, 'w92')
-          return (
-            <li key={p.id} className={styles.item}>
+          const content = (
+            <>
               {logo && <img src={logo} alt="" className={styles.logo} />}
               <span>{p.name}</span>
+            </>
+          )
+          return (
+            <li key={p.id} className={styles.item}>
+              {p.url ? (
+                <a href={p.url} target="_blank" rel="noopener noreferrer" className={styles.link}>
+                  {content}
+                </a>
+              ) : (
+                content
+              )}
             </li>
           )
         })}
@@ -32,17 +43,7 @@ export default function WatchOptions({ watch }: { watch: Watch }) {
       <Group label="Grátis" providers={watch.free} />
       <Group label="Para alugar" providers={watch.rent} />
       <Group label="Para comprar" providers={watch.buy} />
-      <p className={styles.credit}>
-        Disponibilidade fornecida por JustWatch.
-        {watch.tmdbLink && (
-          <>
-            {' '}
-            <a href={watch.tmdbLink} target="_blank" rel="noopener noreferrer">
-              Ver no TMDB
-            </a>
-          </>
-        )}
-      </p>
+      <p className={styles.credit}>Disponibilidade fornecida por JustWatch.</p>
     </section>
   )
 }

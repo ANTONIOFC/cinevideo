@@ -2,6 +2,7 @@ import type { CastMember, TitleDetail, TitleSummary } from '../../shared/types.j
 import { filterAvailable } from '../availability.js'
 import { BadRequest, ok, type RouteHandler } from '../http.js'
 import { toTitleSummary, toWatchOptions } from '../normalize.js'
+import { withProviderLinks } from '../providerLinks.js'
 import { parseKind } from './discover.js'
 
 export function pickTrailer(videos: any[]): string | null {
@@ -47,7 +48,7 @@ export const title: RouteHandler = async (query, tmdb) => {
     genres: (raw.genres ?? []).map((g: any) => ({ id: g.id, name: g.name })),
     runtimeMinutes: kind === 'movie' ? (raw.runtime || null) : null,
     seasons: kind === 'tv' ? (raw.number_of_seasons ?? null) : null,
-    watch: toWatchOptions(raw['watch/providers']?.results?.BR),
+    watch: withProviderLinks(toWatchOptions(raw['watch/providers']?.results?.BR), summary.title),
     trailerKey: pickTrailer(raw.videos?.results ?? []),
     cast,
     similar: await filterAvailable(similarRaw, tmdb),

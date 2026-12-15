@@ -26,6 +26,8 @@ export interface Provider {
   id: number
   name: string
   logoPath: string | null
+  /** Link de busca do título no serviço, quando conhecido. */
+  url?: string
 }
 
 export interface WatchOptions {
