@@ -45,6 +45,8 @@ export async function handleApi(
     if (err instanceof BadRequest) return fail(400, err.message)
     if (err instanceof NotFound) return fail(404, err.message)
     if (err instanceof TmdbError && err.status === 404) return fail(404, 'Não encontrado')
+    // Sem este log, o terminal não diz por que a API respondeu 502 (token recusado, rede, timeout…).
+    console.error(`[api] /${route} falhou:`, err)
     return fail(502, 'Falha ao falar com o TMDB')
   }
 }
